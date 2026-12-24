@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15121f">
+<title>Плеер</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#15121f;--card:#221d31;--text:#f3effa;--dim:#a49cb8;--acc:#ffb454}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,sans-serif;padding:env(safe-area-inset-top) 0 190px}
+header{position:sticky;top:0;background:var(--bg);padding:12px;z-index:2}
+nav{display:flex;gap:8px;margin-bottom:10px}
+button,input{font:inherit;color:inherit;border:0;border-radius:10px;background:var(--card);min-height:44px;padding:0 14px}
+nav button{flex:1}nav button.on{background:var(--acc);color:#000}
+form{display:flex;gap:8px}input[type=search],#api{flex:1;min-width:0;width:100%}
+details{color:var(--dim);margin-top:8px}
+#msg{color:var(--dim);padding:0 12px}
+.row{display:flex;align-items:center;gap:10px;padding:8px 12px}
+.row img,#cover{width:52px;height:52px;border-radius:8px;object-fit:cover;background:var(--card)}
+.info{flex:1;min-width:0;cursor:pointer}
+.info b,.info span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.info span{color:var(--dim);font-size:13px}
+#mini{position:fixed;left:0;right:0;bottom:0;background:var(--card);padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:3}
+#mini .row{padding:0}#mini button{background:none;padding:0;min-width:42px;font-size:20px}
+#seek{width:100%;accent-color:var(--acc)}
+</style>
+</head>
+<body>
+<header>
+<nav><button id="tabS" class="on">Поиск</button><button id="tabO">Офлайн</button></nav>
+<form id="form"><input type="search" id="q" placeholder="Название трека" required><button>Найти</button></form>
+<details id="cfg"><summary>Сервер Piped</summary><input id="api" placeholder="https://pipedapi.kavin.rocks" aria-label="Адрес API"></details>
+</header>
+<p id="msg" role="status"></p>
+<main id="list"></main>
+<div id="mini" hidden>
+<input type="range" id="seek" min="0" max="100" value="0" aria-label="Позиция">
+<div class="row"><img id="cover" alt=""><div class="info"><b id="t"></b><span id="a"></span></div>
+<button id="prev" aria-label="Назад">⏮</button><button id="pp" aria-label="Пауза или пуск">▶</button><button id="next" aria-label="Вперёд">⏭</button></div>
+</div>
+<audio id="audio" preload="auto"></audio>
+<script src="app.js"></script>
+</body>
+</html>
